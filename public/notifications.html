@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notificaciones — Quetzales ULTIMATE</title>
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="navbar">
+    <div class="brand"><div class="logo"></div> Quetzales <span class="kbd">ULTIMATE</span></div>
+    <nav class="nav">
+      <a href="./index.html">Inicio</a>
+      <a href="./services.html">Servicios</a>
+      <a href="./messages.html">Mensajes</a>
+      <a href="./wallet.html">Billetera</a>
+      <a href="./profile.html">Perfil</a>
+      <a href="./admin.html" id="adminLink" class="hidden">Admin</a>
+      <a href="./notifications.html">Notificaciones</a>
+      <a href="./login.html" id="loginLink">Entrar</a>
+      <a href="#" id="logoutLink" class="hidden">Salir</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <h3>Notificaciones</h3>
+    <div id="list"></div>
+  </div>
+</main>
+<script src="./js/api.js"></script>
+<script src="./js/ui.js"></script>
+<script>
+async function loadNotifs(){
+  try{
+    const r = await apiGet('notifications');
+    const host = document.getElementById('list');
+    host.innerHTML = '';
+    if (!r.items.length){ host.innerHTML = '<p class="sub">Sin notificaciones.</p>'; return; }
+    r.items.forEach(n => {
+      const el = document.createElement('div'); el.className='card';
+      el.innerHTML = `<b>${n.type}</b> — ${n.content}<br><small class="sub">${new Date(n.created_at).toLocaleString()}</small>`;
+      host.appendChild(el);
+    });
+  }catch(e){ location.href='./login.html'; }
+}
+loadNotifs();
+</script>
+</body></html>

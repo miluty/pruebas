@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil — Quetzales ULTIMATE</title>
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="navbar">
+    <div class="brand"><div class="logo"></div> Quetzales <span class="kbd">ULTIMATE</span></div>
+    <nav class="nav">
+      <a href="./index.html">Inicio</a>
+      <a href="./services.html">Servicios</a>
+      <a href="./messages.html">Mensajes</a>
+      <a href="./wallet.html">Billetera</a>
+      <a href="./profile.html">Perfil</a>
+      <a href="./admin.html" id="adminLink" class="hidden">Admin</a>
+      <a href="./notifications.html">Notificaciones</a>
+      <a href="./login.html" id="loginLink">Entrar</a>
+      <a href="#" id="logoutLink" class="hidden">Salir</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="two">
+    <div class="card">
+      <h3>Mi perfil</h3>
+      <div id="profileBox">Cargando…</div>
+      <form id="avatarForm" enctype="multipart/form-data" class="section">
+        <label>Foto de perfil</label>
+        <input type="file" id="avatar" name="avatar" accept="image/*">
+        <button type="submit" class="btn">Subir avatar</button>
+      </form>
+      <div id="pmsg" class="alert hidden"></div>
+    </div>
+    <div class="card">
+      <h3>Editar perfil</h3>
+      <label>Biografía</label><textarea id="bio" rows="3"></textarea>
+      <label>Habilidades (separadas por comas)</label><input id="skills">
+      <label>Ubicación</label><input id="location">
+      <button class="btn" onclick="saveProfile()">Guardar</button>
+    </div>
+  </div>
+</main>
+<script src="./js/api.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/profile.js"></script>
+</body></html>

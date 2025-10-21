@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — Quetzales ULTIMATE</title>
+<link rel="stylesheet" href="./css/styles.css"></head>
+<body>
+<header class="header"><div class="navbar"><div class="brand"><div class="logo"></div> Quetzales <span class="kbd">ULTIMATE</span></div>
+<nav class="nav">
+  <a href="./index.html">Inicio</a>
+  <a href="./register.html">Crear cuenta</a>
+</nav></div></header>
+<main>
+  <div class="card form">
+    <h2>Inicia sesión</h2>
+    <div id="msg" class="alert hidden"></div>
+    <label>Email</label><input id="email" type="email" placeholder="tucorreo@ejemplo.com">
+    <label>Contraseña</label><input id="password" type="password" placeholder="********">
+    <button class="btn" onclick="login()">Entrar</button>
+  </div>
+</main>
+<script src="./js/api.js"></script>
+<script src="./js/auth.js"></script>
+</body></html>

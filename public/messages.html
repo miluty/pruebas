@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensajes — Quetzales ULTIMATE</title>
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="navbar">
+    <div class="brand"><div class="logo"></div> Quetzales <span class="kbd">ULTIMATE</span></div>
+    <nav class="nav">
+      <a href="./index.html">Inicio</a>
+      <a href="./services.html">Servicios</a>
+      <a href="./messages.html">Mensajes</a>
+      <a href="./wallet.html">Billetera</a>
+      <a href="./profile.html">Perfil</a>
+      <a href="./admin.html" id="adminLink" class="hidden">Admin</a>
+      <a href="./notifications.html">Notificaciones</a>
+      <a href="./login.html" id="loginLink">Entrar</a>
+      <a href="#" id="logoutLink" class="hidden">Salir</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="two">
+    <div class="card">
+      <h3>Conversaciones</h3>
+      <div id="convList"></div>
+    </div>
+    <div class="card">
+      <h3>Mensajes</h3>
+      <div id="msgList" style="max-height:380px; overflow:auto; border-radius:10px; border:1px solid rgba(148,163,184,.2); padding:10px"></div>
+      <div class="section">
+        <input id="msgInput" placeholder="Escribe un mensaje…">
+        <button class="btn" onclick="sendMsg()">Enviar</button>
+      </div>
+      <div id="mmsg" class="alert hidden"></div>
+    </div>
+  </div>
+</main>
+<script src="./js/api.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/messages.js"></script>
+</body></html>

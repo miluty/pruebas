@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicio — Quetzales ULTIMATE</title>
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="navbar">
+    <div class="brand"><div class="logo"></div> Quetzales <span class="kbd">ULTIMATE</span></div>
+    <nav class="nav">
+      <a href="./index.html">Inicio</a>
+      <a href="./services.html">Servicios</a>
+      <a href="./messages.html">Mensajes</a>
+      <a href="./wallet.html">Billetera</a>
+      <a href="./profile.html">Perfil</a>
+      <a href="./admin.html" id="adminLink" class="hidden">Admin</a>
+      <a href="./notifications.html">Notificaciones</a>
+      <a href="./login.html" id="loginLink">Entrar</a>
+      <a href="#" id="logoutLink" class="hidden">Salir</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div id="svcCard" class="card">Cargando…</div>
+  <div id="gallery" class="gallery section"></div>
+  <div class="card section">
+    <h3>Calificar este servicio</h3>
+    <div id="rmsg" class="alert hidden"></div>
+    <div id="stars"></div>
+    <textarea id="rcomment" rows="2" placeholder="Tu comentario (opcional)"></textarea>
+    <button class="btn" onclick="review()">Enviar calificación</button>
+  </div>
+  <div class="card">
+    <h3>Reseñas</h3>
+    <div id="reviews"></div>
+  </div>
+</main>
+<script src="./js/api.js"></script>
+<script src="./js/ui.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const id = params.get('id');
+let selectedRating = 5;
+
+function renderStars(hostId, current=5, clickable=false){
+  const host = document.getElementById(hostId);
+  host.innerHTML = '';
+  for(let i=1;i<=5;i++){
+    const s = document.createElement('span');
+    s.textContent = '★';
+    s.style.cursor = clickable?'pointer':'default';
+    s.style.fontSize = '20px';
+    s.style.color = i<=current ? '#fbbf24' : '#374151';
+    if (clickable){
+      s.addEventListener('click', () => { selectedRating = i; renderStars(hostId, i, true); });
+    }
+    host.appendChild(s);
+  }
+}
+
+async function loadService() {
+  await ensureCsrf();
+  const data = await apiGet(`/services/${id}`);
+  const s = data.item;
+  const el = document.getElementById('svcCard');
+  el.innerHTML = `
+    <h2>${s.title}</h2>
+    <p class="chip">${s.category || 'General'}</p>
+    <p>${s.description}</p>
+    <p class="price">Precio: Q ${Number(s.price).toFixed(2)}</p>
+    <p>Vendedor: <b>${s.seller}</b> — Valoración: <span class="stars">★</span> ${Number(s.rating_avg).toFixed(2)} (${s.rating_count})</p>
+    <div class="two">
+      <button class="btn" onclick="startConv(${s.id})">Contactar</button>
+      <button class="btn ok" onclick="escrow(${s.id})">Contratar con Escrow</button>
+    </div>
+    <div id="msg" class="alert hidden"></div>
+  `;
+  const g = document.getElementById('gallery');
+  g.innerHTML = '';
+  (s.images || []).forEach(p => {
+    const im = document.createElement('img');
+    im.src = p;
+    im.style.width='100%'; im.style.borderRadius='12px'; im.style.border='1px solid rgba(148,163,184,.16)';
+    g.appendChild(im);
+  });
+}
+
+async function startConv(service_id) {
+  try { 
+    await ensureCsrf(); 
+    const r = await apiPost('conversations/start', {service_id});
+    location.href = './messages.html?conv_id=' + r.conv_id;
+  } catch(e) { showMsg('msg', e.error || 'No se pudo iniciar conversación', true); }
+}
+
+async function escrow(service_id) {
+  try {
+    await ensureCsrf();
+    await apiPost('escrow/create', {service_id});
+    showMsg('msg', 'Escrow creado. Revisa tu billetera y la sección de escrows.');
+  } catch (e) { showMsg('msg', e.error || 'No se pudo crear el escrow', true); }
+}
+
+async function review(){
+  const comment = document.getElementById('rcomment').value.trim();
+  try {
+    await apiPost('reviews/create', {service_id: Number(id), rating: selectedRating, comment});
+    showMsg('rmsg','¡Gracias! Tu calificación fue registrada.');
+    document.getElementById('rcomment').value='';
+    loadReviews();
+  } catch(e) {
+    showMsg('rmsg', e.error || 'No se pudo enviar', true);
+  }
+}
+
+async function loadReviews(){
+  const data = await apiGet(`reviews/${id}`);
+  const host = document.getElementById('reviews');
+  host.innerHTML = '';
+  if (!data.items.length) { host.innerHTML = '<p class="sub">Aún no hay reseñas.</p>'; return; }
+  data.items.forEach(r => {
+    const d = document.createElement('div'); d.className='card';
+    d.innerHTML = `<b>${r.rater_name}</b> — ★ ${r.rating}<br><small class="sub">${new Date(r.created_at).toLocaleString()}</small><p>${r.comment||''}</p>`;
+    host.appendChild(d);
+  });
+}
+
+renderStars('stars', 5, true);
+loadService();
+loadReviews();
+</script>
+</body></html>

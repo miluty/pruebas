@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # Usa Neon con DATABASE_URL (ignora DB_*)
+      DATABASE_URL: ${DATABASE_URL}
+      RATE_FIAT_PER_Q: 10000
+      COOKIE_SECURE: 0
+    volumes:
+      - ./uploads:/var/www/html/uploads
